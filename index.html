@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KalWi Perks - Rank & Benefits</title>
+    <meta name="description" content="Lihat semua rank dan perks yang tersedia di KalWi Minecraft Server">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(20, 20, 30, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #606070;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #06b6d4;
+            --accent-tertiary: #f59e0b;
+            --accent-success: #10b981;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(139, 92, 246, 0.3);
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+            --gradient-hero: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 50%, #10b981 100%);
+            --gradient-card: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, transparent 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Effects */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            top: -200px;
+            left: -200px;
+        }
+
+        .bg-orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -10s;
+        }
+
+        .bg-orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-hero);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .header-link {
+            padding: 10px 20px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .header-link:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-primary);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-highlight {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Server Mode Tabs */
+        .server-tabs-wrapper {
+            position: sticky;
+            top: 97px;
+            z-index: 99;
+            padding: 20px 0;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            margin-bottom: 40px;
+        }
+
+        .server-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .server-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .server-tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 14px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            text-transform: capitalize;
+        }
+
+        .server-tab:hover {
+            background: var(--bg-glass);
+            color: var(--text-primary);
+        }
+
+        .server-tab.active {
+            background: var(--gradient-hero);
+            color: white;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Rank Cards Grid */
+        .ranks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            padding-bottom: 80px;
+        }
+
+        /* Rank Card */
+        .rank-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .rank-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-hero);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .rank-card:hover::before {
+            opacity: 1;
+        }
+
+        .rank-card-header {
+            padding: 24px 24px 20px;
+            background: var(--gradient-card);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .rank-tier {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .rank-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .rank-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .rank-card-body {
+            padding: 24px;
+            display: none;
+        }
+
+        .rank-card.expanded .rank-card-body {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: var(--gradient-hero);
+            border-radius: 2px;
+        }
+
+        .benefits-list,
+        .commands-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .benefits-list li,
+        .commands-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .benefits-list li:hover,
+        .commands-list li:hover {
+            background: rgba(139, 92, 246, 0.05);
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .commands-list li::before {
+            content: '>';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 24px 0;
+        }
+
+        .expand-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            border-top: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .expand-indicator svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .rank-card.expanded .expand-indicator svg {
+            transform: rotate(180deg);
+        }
+
+        .rank-card:hover .expand-indicator {
+            color: var(--accent-primary);
+        }
+
+        /* Rank Colors */
+        .rank-card[data-rank="citizen"] .rank-title {
+            color: #94a3b8;
+        }
+
+        .rank-card[data-rank="loyal"] .rank-title {
+            color: #a78bfa;
+        }
+
+        .rank-card[data-rank="supporter"] .rank-title {
+            color: #22d3ee;
+        }
+
+        .rank-card[data-rank="pro"] .rank-title {
+            color: #4ade80;
+        }
+
+        .rank-card[data-rank="premium"] .rank-title {
+            color: #facc15;
+        }
+
+        .rank-card[data-rank="platinum"] .rank-title {
+            color: #e2e8f0;
+            text-shadow: 0 0 20px rgba(226, 232, 240, 0.5);
+        }
+
+        .rank-card[data-rank="elite"] .rank-title {
+            color: #fb923c;
+        }
+
+        .rank-card[data-rank="legend"] .rank-title {
+            color: #f472b6;
+        }
+
+        .rank-card[data-rank="lord"] .rank-title {
+            color: #ef4444;
+        }
+
+        .rank-card[data-rank="titan"] .rank-title {
+            background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ef4444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rank-card[data-rank="immortal"] .rank-title {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #ef4444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.3);
+            }
+        }
+
+        /* Stats Counter */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            padding: 32px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-secondary);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .header-links {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .hero p {
+                font-size: 16px;
+                padding: 0 20px;
+            }
+
+            .server-tabs-wrapper {
+                top: 145px;
+            }
+
+            .server-tabs {
+                padding: 4px 8px;
+            }
+
+            .server-tab {
+                padding: 12px 16px;
+                font-size: 13px;
+                min-width: 100px;
+            }
+
+            .ranks-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .rank-card-header {
+                padding: 20px;
+            }
+
+            .rank-card-body {
+                padding: 20px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .benefits-list li,
+            .commands-list li {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .server-tab {
+                min-width: 80px;
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .rank-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--border-subtle);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-hero);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+        }
+
+        .scroll-top svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+    <div class="grid-pattern"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">K</div>
+                    <span class="logo-text">KalWi Perks</span>
+                </a>
+                <div class="header-links">
+                    <a href="https://store.kalwi.net" target="_blank" class="header-link">🛒 Store</a>
+                    <a href="https://discord.gg/kalwi" target="_blank" class="header-link">💬 Discord</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">Live Perks Data</div>
+            <h1>Rank <span class="hero-highlight">Perks & Benefits</span></h1>
+            <p>Temukan semua keuntungan dan akses yang didapat dari setiap rank di KalWi Server</p>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="rank-count">0</div>
+                    <div class="stat-label">Total Ranks</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="server-count">7</div>
+                    <div class="stat-label">Server Modes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="perk-count">0</div>
+                    <div class="stat-label">Total Perks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Server Mode Tabs -->
+    <div class="server-tabs-wrapper">
+        <div class="container">
+            <div class="server-tabs" id="serverTabs">
+                <button class="server-tab active" data-server="global">🌐 Global</button>
+                <button class="server-tab" data-server="survival">⚔️ Survival</button>
+                <button class="server-tab" data-server="vanilla">🍦 Vanilla</button>
+                <button class="server-tab" data-server="survivalRPG">🎮 Survival RPG</button>
+                <button class="server-tab" data-server="skyblock">🏝️ Skyblock</button>
+                <button class="server-tab" data-server="acidisland">☠️ Acid Island</button>
+                <button class="server-tab" data-server="oneblock">🧱 OneBlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ranks Grid -->
+    <main class="container">
+        <div class="ranks-grid" id="ranksGrid">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 KalWi Network. Made with 💜 | <a href="https://discord.gg/kalwi">Join our Discord</a></p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <!-- Load data from external JS file -->
+    <script src="data.js"></script>
+    <script>
+        // Data Store - will be loaded from data.js as window.PERKS_DATA
+        let perksData = window.PERKS_DATA || {};
+        let currentServer = 'global';
+
+        // Initialize Data
+        function initData() {
+            if (Object.keys(perksData).length > 0) {
+                updateStats();
+                renderRanks();
+            } else {
+                document.getElementById('ranksGrid').innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: var(--text-secondary);">
+                        <p style="font-size: 18px; margin-bottom: 8px;">⚠️ Data tidak ditemukan</p>
+                        <p style="font-size: 14px; color: var(--text-muted);">Pastikan file data.js tersedia</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Update Stats
+        function updateStats() {
+            const rankCount = Object.keys(perksData).length;
+            let totalPerks = 0;
+
+            Object.values(perksData).forEach(rank => {
+                Object.entries(rank).forEach(([key, value]) => {
+                    if (key !== 'title' && value.benefits) {
+                        totalPerks += value.benefits.length + (value.commands?.length || 0);
+                    }
+                });
+            });
+
+            animateCounter('rank-count', 0, rankCount, 1000);
+            animateCounter('perk-count', 0, Math.round(totalPerks / 7), 1200);
+        }
+
+        // Animate Counter
+        function animateCounter(id, start, end, duration) {
+            const element = document.getElementById(id);
+            const increment = (end - start) / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    element.textContent = end;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Get Rank Number
+        function getRankNumber(rankKey) {
+            return parseInt(rankKey.replace('rk', ''));
+        }
+
+        // Render Ranks
+        function renderRanks() {
+            const grid = document.getElementById('ranksGrid');
+            const ranks = Object.entries(perksData).sort((a, b) =>
+                getRankNumber(a[0]) - getRankNumber(b[0])
+            );
+
+            let html = '';
+
+            ranks.forEach(([key, rank], index) => {
+                const serverData = rank[currentServer] || rank.global;
+                const benefits = serverData?.benefits || [];
+                const commands = serverData?.commands || [];
+                const rankTitle = rank.title.toLowerCase();
+
+                html += `
+                    <div class="rank-card" data-rank="${rankTitle}" data-key="${key}">
+                        <div class="rank-card-header">
+                            <div class="rank-tier">
+                                <span>Tier ${index + 1}</span>
+                            </div>
+                            <h2 class="rank-title">${rank.title}</h2>
+                            <p class="rank-subtitle">${benefits.length} benefits • ${commands.length} commands</p>
+                        </div>
+                        
+                        <div class="rank-card-body">
+                            ${benefits.length > 0 ? `
+                                <h3 class="section-title">Benefits</h3>
+                                <ul class="benefits-list">
+                                    ${benefits.map(b => `<li>${b}</li>`).join('')}
+                                </ul>
+                            ` : ''}
+                            
+                            ${commands.length > 0 ? `
+                                <div class="section-divider"></div>
+                                <h3 class="section-title">Commands</h3>
+                                <ul class="commands-list">
+                                    ${commands.map(c => `<li>${c}</li>`).join('')}
+                                </ul>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="expand-indicator">
+                            <span>Klik untuk detail</span>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+
+            // Add click listeners
+            document.querySelectorAll('.rank-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('expanded');
+                    card.querySelector('.expand-indicator span').textContent =
+                        card.classList.contains('expanded') ? 'Klik untuk tutup' : 'Klik untuk detail';
+                });
+            });
+        }
+
+        // Server Tab Click
+        document.getElementById('serverTabs').addEventListener('click', (e) => {
+            if (e.target.classList.contains('server-tab')) {
+                document.querySelectorAll('.server-tab').forEach(tab => tab.classList.remove('active'));
+                e.target.classList.add('active');
+                currentServer = e.target.dataset.server;
+                renderRanks();
+            }
+        });
+
+        // Scroll to Top
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initialize
+        initData();
+    </script>
+</body>
+
+</html>
